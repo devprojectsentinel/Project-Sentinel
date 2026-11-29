@@ -1,10 +1,10 @@
 {
-  "release_version": "3.7.8-1795916899",
+  "release_version": "3.7.8-1795917780",
   "min_apk_version_code": 379,
   "tier1_vault_url": "https://devprojectsentinel.github.io/Project-Sentinel/tier1_vault.bin",
-  "tier1_vault_hash": "a6e5acfb60b303ca",
+  "tier1_vault_hash": "35e86c642410a4ee",
   "tier2_vault_url": "https://devprojectsentinel.github.io/Project-Sentinel/tier2_vault.bin",
-  "tier2_vault_hash": "17423cecbf5f11a2",
+  "tier2_vault_hash": "a6a1959531f9ebb3",
   "tier3_vault_hash": "437186eb598fd2e3",
   "tier1_apk_url": "https://devprojectsentinel.github.io/Project-Sentinel/sentinel-tier1-byod.apk",
   "tier2_apk_url": "https://devprojectsentinel.github.io/Project-Sentinel/sentinel-tier2-kiosk.apk",
