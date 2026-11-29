@@ -523,36 +523,30 @@
             <div class="text-center space-y-2">
                 <div class="logo-wrapper-lg">
                     <svg viewBox="0 0 200 200" class="sentinel-logo" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="gateShieldBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#1e293b" />
-                                <stop offset="50%" stop-color="#0f172a" />
-                                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.2" />
-                            </linearGradient>
-                            <linearGradient id="gateShieldBorder" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#38bdf8" />
-                                <stop offset="100%" stop-color="#0284c7" />
-                            </linearGradient>
-                            <filter id="gateBeaconGlow" x="-50%" y="-50%" width="200%" height="200%">
-                                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-                                <feMerge>
-                                    <feMergeNode in="coloredBlur"/>
-                                    <feMergeNode in="SourceGraphic"/>
-                                </feMerge>
-                            </filter>
-                        </defs>
-                        <path d="M 100 20 L 165 50 V 105 C 165 148, 100 180, 100 180 C 100 180, 35 148, 35 105 V 50 Z" fill="url(#gateShieldBg)" stroke="url(#gateShieldBorder)" stroke-width="3" stroke-linejoin="round" />
-                        <circle cx="100" cy="100" r="30" fill="none" stroke="#00f0ff" class="pulse-wave-1" />
-                        <circle cx="100" cy="100" r="30" fill="none" stroke="#38bdf8" class="pulse-wave-2" />
-                        <g stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.85">
-                            <line x1="100" y1="55" x2="100" y2="75" />
-                            <line x1="100" y1="125" x2="100" y2="145" />
-                            <line x1="55" y1="100" x2="75" y2="100" />
-                            <line x1="125" y1="100" x2="145" y2="100" />
-                        </g>
-                        <circle cx="100" cy="100" r="22" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 3" class="radar-reticle" opacity="0.75" />
-                        <circle cx="100" cy="100" r="6" fill="#ef4444" filter="url(#gateBeaconGlow)" class="beacon-core" />
-                    </svg>
+        <defs>
+            <linearGradient id="sentinelShieldBg_admin_1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1e293b"/>
+                <stop offset="50%" stop-color="#0f172a"/>
+                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.24"/>
+            </linearGradient>
+            <linearGradient id="sentinelShieldBrd_admin_1" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+        </defs>
+        <path d="M 100 20 L 165 50 V 105 C 165 148, 100 180, 100 180 C 100 180, 35 148, 35 105 V 50 Z" fill="url(#sentinelShieldBg_admin_1)" stroke="url(#sentinelShieldBrd_admin_1)" stroke-width="5.5" stroke-linejoin="round"/>
+        <circle cx="100" cy="100" r="34" fill="none" stroke="#00f0ff" stroke-width="1.6" opacity="0.35" class="pulse-wave-1"/>
+        <circle cx="100" cy="100" r="34" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.22" class="pulse-wave-2"/>
+        <g stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" opacity="0.92">
+            <line x1="100" y1="52" x2="100" y2="74"/>
+            <line x1="100" y1="126" x2="100" y2="148"/>
+            <line x1="52" y1="100" x2="74" y2="100"/>
+            <line x1="126" y1="100" x2="148" y2="100"/>
+        </g>
+        <circle cx="100" cy="100" r="24" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="7 4" class="radar-reticle" opacity="0.85"/>
+        <circle cx="100" cy="100" r="13.5" fill="rgba(239,68,68,0.22)"/>
+        <circle cx="100" cy="100" r="8.5" fill="#ef4444" style="fill:#ef4444 !important;" class="beacon-core"/>
+    </svg>
                 </div>
                 <div class="mono text-xs px-2.5 py-0.5 inline-block rounded bg-blue-950 text-blue-300 border border-blue-800">
                     CLOSED-LOOP OPSEC GATEWAY v3.7.0 (CR-PS-01)
@@ -642,36 +636,30 @@
                 <div class="flex items-center gap-4">
                     <div class="logo-wrapper" title="Project Sentinel - Alisto Network PH">
                         <svg viewBox="0 0 200 200" class="sentinel-logo" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="shieldBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#1e293b" />
-                                    <stop offset="50%" stop-color="#0f172a" />
-                                    <stop offset="100%" stop-color="#0284c7" stop-opacity="0.2" />
-                                </linearGradient>
-                                <linearGradient id="shieldBorder" x1="0%" y1="0%" x2="0%" y2="100%">
-                                    <stop offset="0%" stop-color="#38bdf8" />
-                                    <stop offset="100%" stop-color="#0284c7" />
-                                </linearGradient>
-                                <filter id="beaconGlow" x="-50%" y="-50%" width="200%" height="200%">
-                                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-                                    <feMerge>
-                                        <feMergeNode in="coloredBlur"/>
-                                        <feMergeNode in="SourceGraphic"/>
-                                    </feMerge>
-                                </filter>
-                            </defs>
-                            <path d="M 100 20 L 165 50 V 105 C 165 148, 100 180, 100 180 C 100 180, 35 148, 35 105 V 50 Z" fill="url(#shieldBg)" stroke="url(#shieldBorder)" stroke-width="3" stroke-linejoin="round" />
-                            <circle cx="100" cy="100" r="30" fill="none" stroke="#00f0ff" class="pulse-wave-1" />
-                            <circle cx="100" cy="100" r="30" fill="none" stroke="#38bdf8" class="pulse-wave-2" />
-                            <g stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.85">
-                                <line x1="100" y1="55" x2="100" y2="75" />
-                                <line x1="100" y1="125" x2="100" y2="145" />
-                                <line x1="55" y1="100" x2="75" y2="100" />
-                                <line x1="125" y1="100" x2="145" y2="100" />
-                            </g>
-                            <circle cx="100" cy="100" r="22" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 3" class="radar-reticle" opacity="0.75" />
-                            <circle cx="100" cy="100" r="6" fill="#ef4444" filter="url(#beaconGlow)" class="beacon-core" />
-                        </svg>
+        <defs>
+            <linearGradient id="sentinelShieldBg_admin_2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1e293b"/>
+                <stop offset="50%" stop-color="#0f172a"/>
+                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.24"/>
+            </linearGradient>
+            <linearGradient id="sentinelShieldBrd_admin_2" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+        </defs>
+        <path d="M 100 20 L 165 50 V 105 C 165 148, 100 180, 100 180 C 100 180, 35 148, 35 105 V 50 Z" fill="url(#sentinelShieldBg_admin_2)" stroke="url(#sentinelShieldBrd_admin_2)" stroke-width="5.5" stroke-linejoin="round"/>
+        <circle cx="100" cy="100" r="34" fill="none" stroke="#00f0ff" stroke-width="1.6" opacity="0.35" class="pulse-wave-1"/>
+        <circle cx="100" cy="100" r="34" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.22" class="pulse-wave-2"/>
+        <g stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" opacity="0.92">
+            <line x1="100" y1="52" x2="100" y2="74"/>
+            <line x1="100" y1="126" x2="100" y2="148"/>
+            <line x1="52" y1="100" x2="74" y2="100"/>
+            <line x1="126" y1="100" x2="148" y2="100"/>
+        </g>
+        <circle cx="100" cy="100" r="24" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="7 4" class="radar-reticle" opacity="0.85"/>
+        <circle cx="100" cy="100" r="13.5" fill="rgba(239,68,68,0.22)"/>
+        <circle cx="100" cy="100" r="8.5" fill="#ef4444" style="fill:#ef4444 !important;" class="beacon-core"/>
+    </svg>
                     </div>
 
                     <div class="space-y-1">
