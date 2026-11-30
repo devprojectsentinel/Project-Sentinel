@@ -1181,7 +1181,7 @@
         }
 
     
-        /* ---- PROJECT SENTINEL 3-TIER LIVE SIMULATOR ---- */
+        /* ---- PROJECT SENTINEL 3-TIER LIVE SIMULATOR (DUAL A/V + LIVE GPS V2) ---- */
         section#live-simulator {
             background:
                 radial-gradient(ellipse at top center, rgba(239, 68, 68, 0.14), transparent 55%),
@@ -1288,7 +1288,7 @@
             border: 1px solid rgba(148, 163, 184, 0.24);
             display: flex; flex-direction: column;
             overflow: hidden;
-            min-height: 390px;
+            min-height: 460px;
         }
         .ps-emu-device.is-hot {
             border-color: rgba(248, 113, 113, 0.65);
@@ -1306,6 +1306,7 @@
             padding: 2px 7px; border-radius: 6px; font-size: 0.63rem;
             background: rgba(56, 189, 248, 0.16); color: #38bdf8;
             border: 1px solid rgba(56, 189, 248, 0.36);
+            white-space: nowrap;
         }
         .ps-emu-tier-tag.red {
             background: rgba(239, 68, 68, 0.18); color: #fca5a5;
@@ -1319,58 +1320,70 @@
             position: relative;
             flex: 1;
             padding: 12px;
-            display: flex; flex-direction: column; gap: 10px;
+            display: flex; flex-direction: column; gap: 9px;
         }
         .ps-emu-phone-bar {
             display: flex; align-items: center; justify-content: space-between;
             font-family: 'JetBrains Mono', var(--mono);
-            font-size: 0.66rem; color: #94a3b8;
+            font-size: 0.65rem; color: #94a3b8;
+        }
+        .ps-emu-dual-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
         .ps-emu-viewport {
             position: relative;
             width: 100%;
-            height: 152px;
+            height: 128px;
             border-radius: 10px;
             overflow: hidden;
             background: #050912;
-            border: 1px solid rgba(148, 163, 184, 0.2);
+            border: 1px solid rgba(148, 163, 184, 0.22);
         }
-        .ps-emu-viewport.tall { height: 174px; }
+        .ps-emu-viewport.tall { height: 244px; }
         .ps-emu-viewport canvas {
             width: 100%; height: 100%; display: block;
         }
         .ps-emu-overlay-top {
-            position: absolute; top: 7px; left: 7px; right: 7px;
-            display: flex; align-items: center; justify-content: space-between; gap: 6px;
+            position: absolute; top: 6px; left: 6px; right: 6px;
+            display: flex; align-items: center; justify-content: space-between; gap: 5px;
+            pointer-events: none;
+        }
+        .ps-emu-overlay-bottom {
+            position: absolute; bottom: 6px; left: 6px; right: 6px;
+            display: flex; align-items: center; justify-content: space-between; gap: 5px;
             pointer-events: none;
         }
         .ps-emu-chip {
             font-family: 'JetBrains Mono', var(--mono);
-            font-size: 0.6rem; font-weight: 700;
-            padding: 2px 7px; border-radius: 6px;
-            background: rgba(5, 9, 18, 0.84);
+            font-size: 0.58rem; font-weight: 700;
+            padding: 2px 6px; border-radius: 6px;
+            background: rgba(5, 9, 18, 0.86);
             border: 1px solid rgba(148, 163, 184, 0.3);
             color: #f8fafc;
+            white-space: nowrap;
         }
         .ps-emu-chip.emerald { color: #6ee7b7; border-color: rgba(52, 211, 153, 0.48); }
         .ps-emu-chip.red { color: #fecaca; border-color: rgba(248, 113, 113, 0.55); }
         .ps-emu-chip.amber { color: #fde68a; border-color: rgba(251, 191, 36, 0.55); }
+        .ps-emu-chip.cyan { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.5); }
 
         .ps-emu-meta-row {
             display: flex; align-items: center; justify-content: space-between; gap: 8px;
-            padding: 7px 10px; border-radius: 9px;
+            padding: 6px 9px; border-radius: 9px;
             background: #070c18; border: 1px solid rgba(148, 163, 184, 0.16);
             font-family: 'JetBrains Mono', var(--mono);
-            font-size: 0.68rem; color: #cbd5e1;
+            font-size: 0.65rem; color: #cbd5e1;
         }
-        .ps-emu-meta-row strong { color: #ffffff; }
+        .ps-emu-meta-row strong { color: #ffffff; text-align: right; }
         .ps-emu-actions {
             display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 7px; margin-top: auto;
         }
         .ps-emu-actions .ps-emu-btn-full { grid-column: 1 / -1; }
         .ps-emu-caption {
-            font-size: 0.74rem; color: #94a3b8; line-height: 1.45;
+            font-size: 0.73rem; color: #94a3b8; line-height: 1.42; margin: 0;
         }
 
         /* Tier 1 Silent Duress Blackout Overlay */
@@ -1384,10 +1397,10 @@
         .ps-emu-blackout-title {
             font-family: 'JetBrains Mono', var(--mono);
             font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
-            color: rgba(148, 163, 184, 0.62);
+            color: rgba(148, 163, 184, 0.65);
         }
         .ps-emu-blackout p {
-            font-size: 0.74rem; color: rgba(148, 163, 184, 0.48); margin: 0; max-width: 240px;
+            font-size: 0.74rem; color: rgba(148, 163, 184, 0.5); margin: 0; max-width: 240px;
         }
 
         .ps-emu-foot {
@@ -1402,14 +1415,18 @@
         @media (max-width: 979px) {
             .ps-emu-grid { grid-template-columns: 1fr; }
             .ps-emu-device { min-height: 0; }
+            .ps-emu-viewport { height: 144px; }
+            .ps-emu-viewport.tall { height: 196px; }
         }
         @media (max-height: 520px) and (orientation: landscape) {
             .ps-emu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px; }
             .ps-emu-grid > :last-child { grid-column: 1 / -1; }
-            .ps-emu-viewport { height: 130px; }
-            .ps-emu-viewport.tall { height: 144px; }
+            #ps-emu-card-t3 .ps-emu-dual-stack {
+                display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+            }
+            .ps-emu-viewport { height: 122px; }
+            .ps-emu-viewport.tall { height: 168px; }
         }
-
     </style>
 <!-- SENTINEL_INDEX_CIVIC_MARQUEE_CSS_START -->
 <style>
@@ -2243,7 +2260,7 @@
             <div class="section-head">
                 <div class="kicker">INTERACTIVE 3-TIER SANDBOX</div>
                 <h2>Test the Live Rescue Pipeline Right Here.</h2>
-                <p>Trigger a Standard SOS or Silent Duress Blackout on Tier 1, verify the live WebRTC camera feed and remote Rear/Front lens switch on Tier 2, then dispatch to watch Tier 3 route PNP-01 and EMS-02 in real time.</p>
+                <p>Trigger a Standard SOS or Silent Duress Blackout on Tier 1. Watch Tier 2 swap Rear/Front cameras while tracking the requester's live moving GPS pin, then dispatch to stream both the live video feed and real-time location updates straight to Tier 3.</p>
             </div>
 
             <div class="ps-emu-shell">
@@ -2271,23 +2288,27 @@
                         <div class="ps-emu-dev-body">
                             <div class="ps-emu-phone-bar">
                                 <span id="ps-emu-t1-clock">--:-- PHT</span>
-                                <span>GPS LOCK &bull; TLS 1.3</span>
+                                <span>GPS LIVE &bull; TLS 1.3</span>
                             </div>
 
                             <div class="ps-emu-viewport tall">
-                                <canvas id="ps-emu-t1-map" width="380" height="210" aria-label="Tier 1 Citizen GPS Map"></canvas>
+                                <canvas id="ps-emu-t1-map" width="380" height="248" aria-label="Tier 1 Citizen Live GPS Map"></canvas>
                                 <div class="ps-emu-overlay-top">
                                     <span class="ps-emu-chip emerald" id="ps-emu-t1-eta">CITIZEN PIN READY</span>
                                     <span class="ps-emu-chip" id="ps-emu-t1-cam">CAM: STANDBY</span>
                                 </div>
+                                <div class="ps-emu-overlay-bottom">
+                                    <span class="ps-emu-chip cyan" id="ps-emu-t1-coords">15.14508, 120.58881</span>
+                                    <span class="ps-emu-chip">ACC &plusmn;4m</span>
+                                </div>
                             </div>
 
                             <div class="ps-emu-meta-row">
-                                <span>MODE</span>
+                                <span>DEVICE STATE</span>
                                 <strong id="ps-emu-t1-mode">Standby &bull; Zero Camera UI</strong>
                             </div>
 
-                            <p class="ps-emu-caption">Citizens never fumble with camera buttons during emergencies—lens switching stays strictly remote-controlled by Tier 2 / Tier 3 operators.</p>
+                            <p class="ps-emu-caption">Broadcasts live moving GPS coordinates and headless WebRTC A/V. Lens switching stays strictly controlled by Tier 2 and Tier 3.</p>
 
                             <div class="ps-emu-actions">
                                 <button type="button" class="ps-emu-btn ps-emu-btn-red" id="ps-emu-t1-sos">Swipe SOS</button>
@@ -2296,24 +2317,37 @@
 
                             <div class="ps-emu-blackout" id="ps-emu-blackout">
                                 <div class="ps-emu-blackout-title">1% BRIGHTNESS &bull; COVERT BLACKOUT</div>
-                                <p>Screen appears locked &amp; dark while covert WebRTC audio/video and GPS stream silently to Tier 2.</p>
+                                <p>Screen stays dark while live WebRTC video and updating GPS telemetry stream silently to Tier 2 &amp; Tier 3.</p>
                                 <button type="button" class="ps-emu-btn" id="ps-emu-wake-reset">End Covert Demo</button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- TIER 2: PROPERTY GUARDHOUSE KIOSK -->
+                    <!-- TIER 2: PROPERTY GUARDHOUSE KIOSK (LIVE A/V + REQUESTER LIVE MAP) -->
                     <div class="ps-emu-device" id="ps-emu-card-t2">
                         <div class="ps-emu-dev-head">
                             <span>TIER 2 &bull; GUARDHOUSE KIOSK</span>
                             <span class="ps-emu-tier-tag amber" id="ps-emu-t2-badge">BOUND &bull; STANDBY</span>
                         </div>
                         <div class="ps-emu-dev-body">
-                            <div class="ps-emu-viewport">
-                                <canvas id="ps-emu-t2-av" width="360" height="175" aria-label="Tier 2 Live WebRTC Video Feed"></canvas>
-                                <div class="ps-emu-overlay-top">
-                                    <span class="ps-emu-chip" id="ps-emu-t2-rec">FEED STANDBY</span>
-                                    <span class="ps-emu-chip amber" id="ps-emu-t2-timer">AUTO-ESC: 30s</span>
+                            <div class="ps-emu-dual-stack">
+                                <div class="ps-emu-viewport">
+                                    <canvas id="ps-emu-t2-av" width="380" height="145" aria-label="Tier 2 Live WebRTC Video Feed"></canvas>
+                                    <div class="ps-emu-overlay-top">
+                                        <span class="ps-emu-chip" id="ps-emu-t2-rec">FEED STANDBY</span>
+                                        <span class="ps-emu-chip amber" id="ps-emu-t2-timer">AUTO-ESC: 30s</span>
+                                    </div>
+                                </div>
+
+                                <div class="ps-emu-viewport">
+                                    <canvas id="ps-emu-t2-map" width="380" height="145" aria-label="Tier 2 Requester Live Location Map"></canvas>
+                                    <div class="ps-emu-overlay-top">
+                                        <span class="ps-emu-chip cyan" id="ps-emu-t2-loc-status">PERIMETER STANDBY</span>
+                                        <span class="ps-emu-chip" id="ps-emu-t2-dist">GATEHOUSE</span>
+                                    </div>
+                                    <div class="ps-emu-overlay-bottom">
+                                        <span class="ps-emu-chip cyan" id="ps-emu-t2-coords">GPS STANDBY</span>
+                                    </div>
                                 </div>
                             </div>
 
@@ -2322,41 +2356,50 @@
                                 <strong id="ps-emu-t2-audit">On-Premise .webm Ready</strong>
                             </div>
 
-                            <p class="ps-emu-caption">Guard verifies live A/V, switches Tier 1 Rear/Front camera remotely, adds +60s hold if needed, or lets the 30s dead-man timer auto-escalate.</p>
-
                             <div class="ps-emu-actions">
                                 <button type="button" class="ps-emu-btn ps-emu-btn-amber" id="ps-emu-t2-hold" disabled>+60s Hold (0/3)</button>
-                                <button type="button" class="ps-emu-btn" id="ps-emu-t2-cam" disabled>Cam: Rear</button>
+                                <button type="button" class="ps-emu-btn" id="ps-emu-t2-cam" disabled>Swap Cam: Rear</button>
                                 <button type="button" class="ps-emu-btn ps-emu-btn-red ps-emu-btn-full" id="ps-emu-t2-dispatch" disabled>SEND DIRECTIVE &amp; DISPATCH TO TIER 3</button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- TIER 3: STATION COMMAND CONSOLE -->
+                    <!-- TIER 3: STATION COMMAND CONSOLE (LIVE LIVESTREAM + LIVE TRACKING MAP) -->
                     <div class="ps-emu-device" id="ps-emu-card-t3">
                         <div class="ps-emu-dev-head">
                             <span>TIER 3 &bull; STATION COMMAND</span>
                             <span class="ps-emu-tier-tag red" id="ps-emu-t3-badge">AOR CLEAR</span>
                         </div>
                         <div class="ps-emu-dev-body">
-                            <div class="ps-emu-viewport">
-                                <canvas id="ps-emu-t3-map" width="380" height="185" aria-label="Tier 3 Command Dispatch GPS Map"></canvas>
-                                <div class="ps-emu-overlay-top">
-                                    <span class="ps-emu-chip emerald" id="ps-emu-t3-eta">ZERO BLEED ISOLATION</span>
-                                    <span class="ps-emu-chip" id="ps-emu-t3-layer-tag">STREET</span>
+                            <div class="ps-emu-dual-stack">
+                                <div class="ps-emu-viewport">
+                                    <canvas id="ps-emu-t3-av" width="380" height="145" aria-label="Tier 3 Live Incident Livestream"></canvas>
+                                    <div class="ps-emu-overlay-top">
+                                        <span class="ps-emu-chip" id="ps-emu-t3-av-badge">LIVESTREAM STANDBY</span>
+                                        <span class="ps-emu-chip" id="ps-emu-t3-cam-tag">ISOLATED</span>
+                                    </div>
+                                </div>
+
+                                <div class="ps-emu-viewport">
+                                    <canvas id="ps-emu-t3-map" width="380" height="145" aria-label="Tier 3 Live Requester Pin and Responder Dispatch Map"></canvas>
+                                    <div class="ps-emu-overlay-top">
+                                        <span class="ps-emu-chip emerald" id="ps-emu-t3-eta">ZERO BLEED ISOLATION</span>
+                                        <span class="ps-emu-chip" id="ps-emu-t3-layer-tag">STREET</span>
+                                    </div>
+                                    <div class="ps-emu-overlay-bottom">
+                                        <span class="ps-emu-chip cyan" id="ps-emu-t3-coords">AOR CLEAR</span>
+                                    </div>
                                 </div>
                             </div>
 
                             <div class="ps-emu-meta-row">
-                                <span>ACTIVE UNITS</span>
+                                <span>RESPONDERS</span>
                                 <strong id="ps-emu-t3-units">PNP-01 &bull; EMS-02 (Standby)</strong>
                             </div>
 
-                            <p class="ps-emu-caption">Strict escalation allowlist keeps Tier 3 clean during Tier 2 triage—activating instantly upon guard dispatch or 30s unattended expiry.</p>
-
                             <div class="ps-emu-actions">
                                 <button type="button" class="ps-emu-btn" id="ps-emu-t3-map-toggle">Map: Street</button>
-                                <button type="button" class="ps-emu-btn" id="ps-emu-t3-cam" disabled>Cam: Rear</button>
+                                <button type="button" class="ps-emu-btn" id="ps-emu-t3-cam" disabled>Swap Cam: Rear</button>
                             </div>
                         </div>
                     </div>
@@ -2364,7 +2407,7 @@
 
                 <div class="ps-emu-foot">
                     <span>SIMULATION ONLY &bull; ZERO LIVE TELEMETRY TRANSMITTED</span>
-                    <span id="ps-emu-log">Ready — click Trigger Standard SOS or Silent Duress to start.</span>
+                    <span id="ps-emu-log">Ready — trigger SOS to watch live GPS tracking &amp; synced WebRTC across Tiers 1–3.</span>
                 </div>
             </div>
         </div>
@@ -3431,17 +3474,21 @@
     </script>
 
     <script>
-    /* Project Sentinel 3-Tier Interactive Live Simulator */
+    /* Project Sentinel 3-Tier Interactive Live Simulator (Synced Dual A/V + Live Moving GPS) */
     (() => {
         const section = document.getElementById('live-simulator');
         const t1MapCanvas = document.getElementById('ps-emu-t1-map');
         const t2AvCanvas = document.getElementById('ps-emu-t2-av');
+        const t2MapCanvas = document.getElementById('ps-emu-t2-map');
+        const t3AvCanvas = document.getElementById('ps-emu-t3-av');
         const t3MapCanvas = document.getElementById('ps-emu-t3-map');
-        if (!section || !t1MapCanvas || !t2AvCanvas || !t3MapCanvas) return;
+        if (!section || !t1MapCanvas || !t2AvCanvas || !t2MapCanvas || !t3AvCanvas || !t3MapCanvas) return;
 
         const t1Ctx = t1MapCanvas.getContext('2d');
-        const t2Ctx = t2AvCanvas.getContext('2d');
-        const t3Ctx = t3MapCanvas.getContext('2d');
+        const t2AvCtx = t2AvCanvas.getContext('2d');
+        const t2MapCtx = t2MapCanvas.getContext('2d');
+        const t3AvCtx = t3AvCanvas.getContext('2d');
+        const t3MapCtx = t3MapCanvas.getContext('2d');
 
         const globalPill = document.getElementById('ps-emu-global-pill');
         const globalText = document.getElementById('ps-emu-global-text');
@@ -3455,20 +3502,27 @@
         const t1Badge = document.getElementById('ps-emu-t1-badge');
         const t1Eta = document.getElementById('ps-emu-t1-eta');
         const t1Cam = document.getElementById('ps-emu-t1-cam');
+        const t1Coords = document.getElementById('ps-emu-t1-coords');
         const t1Mode = document.getElementById('ps-emu-t1-mode');
         const blackoutEl = document.getElementById('ps-emu-blackout');
 
         const t2Badge = document.getElementById('ps-emu-t2-badge');
         const t2Rec = document.getElementById('ps-emu-t2-rec');
         const t2Timer = document.getElementById('ps-emu-t2-timer');
+        const t2LocStatus = document.getElementById('ps-emu-t2-loc-status');
+        const t2Dist = document.getElementById('ps-emu-t2-dist');
+        const t2Coords = document.getElementById('ps-emu-t2-coords');
         const t2Audit = document.getElementById('ps-emu-t2-audit');
         const t2HoldBtn = document.getElementById('ps-emu-t2-hold');
         const t2CamBtn = document.getElementById('ps-emu-t2-cam');
         const t2DispatchBtn = document.getElementById('ps-emu-t2-dispatch');
 
         const t3Badge = document.getElementById('ps-emu-t3-badge');
+        const t3AvBadge = document.getElementById('ps-emu-t3-av-badge');
+        const t3CamTag = document.getElementById('ps-emu-t3-cam-tag');
         const t3Eta = document.getElementById('ps-emu-t3-eta');
         const t3LayerTag = document.getElementById('ps-emu-t3-layer-tag');
+        const t3Coords = document.getElementById('ps-emu-t3-coords');
         const t3Units = document.getElementById('ps-emu-t3-units');
         const t3MapToggle = document.getElementById('ps-emu-t3-map-toggle');
         const t3CamBtn = document.getElementById('ps-emu-t3-cam');
@@ -3481,22 +3535,16 @@
         let countdown = 30;
         let holdCount = 0;
         let countdownTimer = null;
+        let sosStartMs = 0;
         let dispatchStartMs = 0;
+        let lastUiCoordMs = 0;
+        let lastTrailMs = 0;
         let inView = true;
 
-        /* Shared road-snapped routes synced identically between Tier 1 & Tier 3 maps */
-        const incidentPin = { x: 0.56, y: 0.39 };
-        const routePnp = [
-            { x: 0.18, y: 0.76 },
-            { x: 0.39, y: 0.74 },
-            { x: 0.37, y: 0.41 },
-            { x: 0.56, y: 0.39 }
-        ];
-        const routeEms = [
-            { x: 0.72, y: 0.85 },
-            { x: 0.70, y: 0.38 },
-            { x: 0.56, y: 0.39 }
-        ];
+        const basePin = { x: 0.54, y: 0.39 };
+        const guardhousePin = { x: 0.41, y: 0.56 };
+        let lockedPin = { ...basePin };
+        let gpsTrail = [];
 
         function updateClock() {
             if (!t1Clock) return;
@@ -3516,11 +3564,37 @@
             if (logEl) logEl.textContent = msg;
         }
 
+        /* Live requester GPS trajectory along Upper Ave so pins visibly update across all 3 tiers */
+        function getRequesterPos(now) {
+            if (stage === 'IDLE') return { ...basePin };
+            if (stage === 'ARRIVED') return { ...lockedPin };
+            const sec = Math.max(0, (now - sosStartMs) / 1000);
+            const driftX = Math.sin(sec * 0.42) * 0.115 + Math.cos(sec * 0.19) * 0.025;
+            const x = Math.max(0.41, Math.min(0.67, basePin.x + driftX));
+            const y = 0.392 - (x - 0.54) * 0.035 + Math.sin(sec * 1.1) * 0.004;
+            lockedPin = { x, y };
+            return { x, y };
+        }
+
+        function formatCoords(pos) {
+            const lat = (15.14508 + (0.39 - pos.y) * 0.0115).toFixed(5);
+            const lng = (120.58881 + (pos.x - 0.54) * 0.0145).toFixed(5);
+            return lat + ', ' + lng;
+        }
+
+        function metersToGuardhouse(pos) {
+            const dx = (pos.x - guardhousePin.x) * 820;
+            const dy = (pos.y - guardhousePin.y) * 560;
+            return Math.max(18, Math.round(Math.hypot(dx, dy)));
+        }
+
         function syncCamLabels() {
             const label = camFacing === 'environment' ? 'Rear' : 'Front';
-            t2CamBtn.textContent = 'Cam: ' + label;
-            t3CamBtn.textContent = 'Cam: ' + label;
-            t1Cam.textContent = (stage === 'IDLE') ? 'CAM: STANDBY' : ('CAM: ' + label.toUpperCase());
+            const upper = label.toUpperCase();
+            t2CamBtn.textContent = 'Swap Cam: ' + label;
+            t3CamBtn.textContent = 'Swap Cam: ' + label;
+            t1Cam.textContent = (stage === 'IDLE') ? 'CAM: STANDBY' : ('CAM: ' + upper);
+            t3CamTag.textContent = (stage === 'ESCALATED' || stage === 'ARRIVED') ? ('CAM: ' + upper) : (stage === 'TRIAGE' ? 'ISOLATED' : 'STANDBY');
         }
 
         function updateUI() {
@@ -3544,49 +3618,76 @@
                 globalText.textContent = 'SYSTEM STANDBY \u2022 ALL TIERS SYNCED';
                 t1Badge.textContent = 'BIOMETRIC READY';
                 t1Eta.textContent = 'CITIZEN PIN READY';
+                t1Coords.textContent = formatCoords(basePin);
                 t1Mode.textContent = 'Standby \u2022 Zero Camera UI';
+
                 t2Badge.textContent = 'BOUND \u2022 STANDBY';
                 t2Rec.textContent = 'FEED STANDBY';
                 t2Rec.className = 'ps-emu-chip';
                 t2Timer.textContent = 'AUTO-ESC: 30s';
+                t2LocStatus.textContent = 'PERIMETER STANDBY';
+                t2LocStatus.className = 'ps-emu-chip cyan';
+                t2Dist.textContent = 'GATEHOUSE';
+                t2Coords.textContent = 'GPS STANDBY';
                 t2Audit.textContent = 'On-Premise .webm Ready';
+
                 t3Badge.textContent = 'AOR CLEAR';
+                t3AvBadge.textContent = 'LIVESTREAM STANDBY';
+                t3AvBadge.className = 'ps-emu-chip';
                 t3Eta.textContent = 'ZERO BLEED ISOLATION';
                 t3Eta.className = 'ps-emu-chip emerald';
+                t3Coords.textContent = 'AOR CLEAR';
                 t3Units.textContent = 'PNP-01 \u2022 EMS-02 (Standby)';
             } else if (stage === 'TRIAGE') {
                 globalText.textContent = silentMode
-                    ? 'COVERT SILENT DURESS \u2022 TIER 2 TRIAGE'
-                    : 'STANDARD SOS ACTIVE \u2022 TIER 2 TRIAGE';
+                    ? 'COVERT SILENT DURESS \u2022 TIER 2 TRACKING'
+                    : 'STANDARD SOS ACTIVE \u2022 TIER 2 TRACKING';
                 t1Badge.textContent = silentMode ? 'COVERT STREAM' : 'SOS LIVE';
-                t1Eta.textContent = 'GUARDHOUSE VERIFYING';
-                t1Mode.textContent = silentMode ? 'Silent Duress (1% Blackout)' : 'Standard SOS \u2022 Headless Cam';
-                t2Badge.textContent = 'INCOMING TRIAGE';
+                t1Eta.textContent = 'BROADCASTING LIVE GPS';
+                t1Mode.textContent = silentMode ? 'Silent Duress (1% Blackout)' : 'Standard SOS \u2022 Live GPS';
+
+                t2Badge.textContent = 'LIVE TRIAGE';
                 t2Rec.textContent = 'REC \u2022 LIVE WEBRTC';
                 t2Rec.className = 'ps-emu-chip red';
                 t2Timer.textContent = 'AUTO-ESC: ' + countdown + 's';
+                t2LocStatus.textContent = 'LIVE REQUESTER PIN';
+                t2LocStatus.className = 'ps-emu-chip red';
                 t2Audit.textContent = 'Recording Local .webm';
+
                 t3Badge.textContent = 'ISOLATED (WAIT)';
-                t3Eta.textContent = 'ZERO BLEED (TIER 2 TRIAGE)';
+                t3AvBadge.textContent = 'ISOLATED (TIER 2 TRIAGE)';
+                t3AvBadge.className = 'ps-emu-chip amber';
+                t3Eta.textContent = 'ZERO BLEED ISOLATION';
                 t3Eta.className = 'ps-emu-chip amber';
+                t3Coords.textContent = 'AWAITING ESCALATION';
                 t3Units.textContent = 'Standby until Dispatch / 30s';
             } else if (stage === 'ESCALATED') {
-                globalText.textContent = 'DISPATCHED TO TIER 3 \u2022 UNITS EN ROUTE';
+                globalText.textContent = 'DISPATCHED \u2022 TIER 3 LIVESTREAM + LIVE GPS';
                 t1Badge.textContent = 'UNITS EN ROUTE';
                 t1Mode.textContent = 'Live GPS Synced with Responders';
+
                 t2Badge.textContent = 'ESCALATED TO TIER 3';
-                t2Rec.textContent = 'REC \u2022 SHARED FEED';
+                t2Rec.textContent = 'REC \u2022 SHARED STREAM';
                 t2Rec.className = 'ps-emu-chip red';
                 t2Timer.textContent = 'DISPATCHED';
+                t2LocStatus.textContent = 'LIVE PIN (SHARED)';
+                t2LocStatus.className = 'ps-emu-chip emerald';
                 t2Audit.textContent = 'Audit Sealed Locally';
+
                 t3Badge.textContent = 'DISPATCH ACTIVE';
+                t3AvBadge.textContent = 'REC \u2022 LIVE WEBRTC';
+                t3AvBadge.className = 'ps-emu-chip red';
                 t3Eta.className = 'ps-emu-chip red';
-                t3Units.textContent = 'PNP-01 + EMS-02 Rolling';
+                t3Units.textContent = 'PNP-01 + EMS-02 Tracking Pin';
             } else {
                 globalText.textContent = 'RESPONDERS ON SCENE \u2022 INCIDENT LOCKED';
                 t1Badge.textContent = 'UNITS ON SCENE';
                 t1Eta.textContent = 'PNP-01 & EMS-02 ARRIVED';
+                t2LocStatus.textContent = 'UNITS ON SCENE';
+                t2LocStatus.className = 'ps-emu-chip emerald';
                 t3Badge.textContent = 'ON SCENE';
+                t3AvBadge.textContent = 'REC \u2022 ON-SCENE FEED';
+                t3AvBadge.className = 'ps-emu-chip emerald';
                 t3Eta.textContent = 'PNP-01 & EMS-02 ON SCENE';
                 t3Eta.className = 'ps-emu-chip emerald';
                 t3Units.textContent = 'PNP-01 & EMS-02 On Scene';
@@ -3606,7 +3707,7 @@
             stopCountdown();
             stage = 'ESCALATED';
             dispatchStartMs = performance.now();
-            setLog('Escalated to Tier 3 (' + reason + ') — PNP-01 & EMS-02 routed on synced map.');
+            setLog('Escalated to Tier 3 (' + reason + ') — livestream unlocked & units tracking live requester pin.');
             updateUI();
         }
 
@@ -3617,9 +3718,12 @@
             camFacing = 'environment';
             countdown = 30;
             holdCount = 0;
+            sosStartMs = performance.now();
+            lastTrailMs = 0;
+            gpsTrail = [{ ...basePin }];
             setLog(silentMode
-                ? 'Silent Duress triggered: Tier 1 blacked out while covert WebRTC + GPS stream to Tier 2.'
-                : 'Standard SOS triggered: Tier 2 Kiosk triaging live A/V; Tier 3 stays isolated until dispatch.');
+                ? 'Silent Duress active: Tier 1 blacked out; Tier 2 sees live camera + moving requester GPS pin.'
+                : 'Standard SOS active: Tier 2 can swap Rear/Front camera & track live requester pin; Tier 3 stays isolated.');
             updateUI();
 
             countdownTimer = setInterval(() => {
@@ -3642,15 +3746,18 @@
             camFacing = 'environment';
             countdown = 30;
             holdCount = 0;
+            gpsTrail = [];
+            lockedPin = { ...basePin };
             setLog('Simulation reset — all 3 tiers back on standby.');
             updateUI();
         }
 
-        function toggleRemoteCam() {
+        function toggleRemoteCam(sourceTier) {
             if (stage === 'IDLE') return;
             camFacing = (camFacing === 'environment') ? 'user' : 'environment';
             syncCamLabels();
-            setLog('Remote camera switched to ' + (camFacing === 'environment' ? 'REAR' : 'FRONT') + ' lens (headless swap on Tier 1).');
+            const lens = camFacing === 'environment' ? 'REAR' : 'FRONT';
+            setLog(sourceTier + ' remotely swapped Tier 1 to ' + lens + ' camera — synced live across active feeds.');
         }
 
         document.getElementById('ps-emu-btn-sos').addEventListener('click', () => triggerSos(false));
@@ -3667,8 +3774,8 @@
             setLog('Tier 2 Guard added +60s Tactical Hold (' + holdCount + '/3).');
             updateUI();
         });
-        t2CamBtn.addEventListener('click', toggleRemoteCam);
-        t3CamBtn.addEventListener('click', toggleRemoteCam);
+        t2CamBtn.addEventListener('click', () => toggleRemoteCam('Tier 2'));
+        t3CamBtn.addEventListener('click', () => toggleRemoteCam('Tier 3'));
         t2DispatchBtn.addEventListener('click', () => escalateToTier3('Guard Verified & Dispatched'));
         t3MapToggle.addEventListener('click', () => {
             mapMode = (mapMode === 'street') ? 'satellite' : 'street';
@@ -3677,7 +3784,6 @@
             t3LayerTag.textContent = lbl.toUpperCase();
         });
 
-        /* Helpers for road-snapped polyline interpolation */
         function sampleRoute(pts, progress) {
             const p = Math.max(0, Math.min(1, progress));
             const segs = [];
@@ -3686,7 +3792,7 @@
                 const dx = pts[i + 1].x - pts[i].x;
                 const dy = pts[i + 1].y - pts[i].y;
                 const len = Math.hypot(dx, dy);
-                segs.push({ a: pts[i], b: pts[i + 1], len, angle: Math.atan2(dy, dx) });
+                segs.push({ a: pts[i], b: pts[i + 1], len });
                 total += len;
             }
             let target = p * total;
@@ -3695,18 +3801,17 @@
                     const t = s.len ? Math.min(1, target / s.len) : 1;
                     return {
                         x: s.a.x + (s.b.x - s.a.x) * t,
-                        y: s.a.y + (s.b.y - s.a.y) * t,
-                        angle: s.angle
+                        y: s.a.y + (s.b.y - s.a.y) * t
                     };
                 }
                 target -= s.len;
             }
-            return { x: pts[0].x, y: pts[0].y, angle: 0 };
+            return { x: pts[0].x, y: pts[0].y };
         }
 
-        function drawWebRtcFeed(ctx, w, h, now) {
+        function drawWebRtcFeed(ctx, w, h, now, isLive, standbyLabel) {
             ctx.clearRect(0, 0, w, h);
-            if (stage === 'IDLE') {
+            if (!isLive) {
                 ctx.fillStyle = '#060a14';
                 ctx.fillRect(0, 0, w, h);
                 ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
@@ -3716,60 +3821,55 @@
                 for (let y = 0; y < h; y += 24) {
                     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
                 }
-                ctx.fillStyle = '#64748b';
-                ctx.font = '700 11px monospace';
+                ctx.fillStyle = (stage === 'TRIAGE') ? '#fbbf24' : '#64748b';
+                ctx.font = '700 10.5px monospace';
                 ctx.textAlign = 'center';
-                ctx.fillText('WEBRTC STANDBY — TRIGGER SOS TO STREAM', w / 2, h / 2 + 4);
+                ctx.fillText(standbyLabel, w / 2, h / 2 + 4);
                 return;
             }
 
-            const sway = Math.sin(now / 700) * 3.5;
+            const sway = Math.sin(now / 650) * 4;
             if (camFacing === 'environment') {
-                const sky = ctx.createLinearGradient(0, 0, 0, h * 0.55);
+                const sky = ctx.createLinearGradient(0, 0, 0, h * 0.54);
                 sky.addColorStop(0, '#070e1d');
                 sky.addColorStop(1, '#122038');
                 ctx.fillStyle = sky;
-                ctx.fillRect(0, 0, w, h * 0.55);
+                ctx.fillRect(0, 0, w, h * 0.54);
 
                 ctx.fillStyle = '#0c1424';
-                ctx.fillRect(0, h * 0.55, w, h * 0.45);
+                ctx.fillRect(0, h * 0.54, w, h * 0.46);
 
-                /* Building silhouettes */
                 ctx.fillStyle = '#080e1a';
                 [18, 72, 130, 235, 290].forEach((bx, i) => {
-                    const bh = 38 + (i % 3) * 18;
-                    ctx.fillRect(bx + sway * 0.4, h * 0.55 - bh, 46, bh);
+                    const bh = 32 + (i % 3) * 16;
+                    ctx.fillRect(bx + sway * 0.4, h * 0.54 - bh, 46, bh);
                 });
 
-                /* Perspective street */
                 ctx.fillStyle = '#182235';
                 ctx.beginPath();
-                ctx.moveTo(w * 0.44 + sway, h * 0.55);
-                ctx.lineTo(w * 0.56 + sway, h * 0.55);
+                ctx.moveTo(w * 0.44 + sway, h * 0.54);
+                ctx.lineTo(w * 0.56 + sway, h * 0.54);
                 ctx.lineTo(w * 0.86 + sway, h);
                 ctx.lineTo(w * 0.14 + sway, h);
                 ctx.closePath();
                 ctx.fill();
 
-                /* Warm streetlight glow */
-                const lamp = ctx.createRadialGradient(w * 0.72 + sway, h * 0.36, 2, w * 0.72 + sway, h * 0.36, 48);
+                const lamp = ctx.createRadialGradient(w * 0.72 + sway, h * 0.34, 2, w * 0.72 + sway, h * 0.34, 42);
                 lamp.addColorStop(0, 'rgba(251, 191, 36, 0.85)');
                 lamp.addColorStop(1, 'rgba(251, 191, 36, 0)');
                 ctx.fillStyle = lamp;
-                ctx.beginPath(); ctx.arc(w * 0.72 + sway, h * 0.36, 48, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(w * 0.72 + sway, h * 0.34, 42, 0, Math.PI * 2); ctx.fill();
 
-                /* Road dashes */
                 ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
                 ctx.lineWidth = 2;
-                ctx.setLineDash([8, 8]);
+                ctx.setLineDash([7, 7]);
                 ctx.beginPath();
-                ctx.moveTo(w * 0.5 + sway, h * 0.58);
+                ctx.moveTo(w * 0.5 + sway, h * 0.57);
                 ctx.lineTo(w * 0.5 + sway, h);
                 ctx.stroke();
                 ctx.setLineDash([]);
             } else {
-                /* Front camera caller silhouette */
-                const bg = ctx.createRadialGradient(w * 0.5, h * 0.42, 12, w * 0.5, h * 0.5, w * 0.65);
+                const bg = ctx.createRadialGradient(w * 0.5, h * 0.42, 10, w * 0.5, h * 0.5, w * 0.65);
                 bg.addColorStop(0, '#1e3556');
                 bg.addColorStop(1, '#090f1d');
                 ctx.fillStyle = bg;
@@ -3777,106 +3877,177 @@
 
                 ctx.fillStyle = '#0e172a';
                 ctx.beginPath();
-                ctx.arc(w * 0.5 + sway * 0.6, h * 0.43, 28, 0, Math.PI * 2);
+                ctx.arc(w * 0.5 + sway * 0.6, h * 0.43, 24, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.beginPath();
-                ctx.ellipse(w * 0.5 + sway * 0.6, h * 0.92, 62, 46, 0, Math.PI, Math.PI * 2);
+                ctx.ellipse(w * 0.5 + sway * 0.6, h * 0.94, 56, 40, 0, Math.PI, Math.PI * 2);
                 ctx.fill();
             }
 
-            /* Subtle CCTV scanlines */
             ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
             for (let y = 0; y < h; y += 4) ctx.fillRect(0, y, w, 1);
 
-            /* Blinking REC badge bottom-left */
             if (Math.floor(now / 480) % 2 === 0) {
                 ctx.fillStyle = '#ef4444';
-                ctx.beginPath(); ctx.arc(14, h - 14, 4, 0, Math.PI * 2); ctx.fill();
+                ctx.beginPath(); ctx.arc(13, h - 13, 3.8, 0, Math.PI * 2); ctx.fill();
             }
             ctx.fillStyle = '#e2e8f0';
-            ctx.font = '700 10px monospace';
+            ctx.font = '700 9.5px monospace';
             ctx.textAlign = 'left';
-            ctx.fillText(camFacing === 'environment' ? 'REAR CAM // 720P' : 'FRONT CAM // 720P', 24, h - 10);
+            ctx.fillText(camFacing === 'environment' ? 'REAR CAM // 720P' : 'FRONT CAM // 720P', 22, h - 10);
 
-            /* Live PCM audio bars bottom-right */
             for (let i = 0; i < 6; i++) {
-                const barH = 5 + Math.abs(Math.sin(now / 140 + i * 1.1)) * 16;
+                const barH = 4 + Math.abs(Math.sin(now / 140 + i * 1.1)) * 14;
                 ctx.fillStyle = '#34d399';
-                ctx.fillRect(w - 46 + i * 6, h - 10 - barH, 3.5, barH);
+                ctx.fillRect(w - 44 + i * 6, h - 9 - barH, 3.5, barH);
             }
         }
 
-        function drawTacticalMap(ctx, w, h, now, isSat, showUnits) {
-            ctx.clearRect(0, 0, w, h);
+        function drawBaseStreets(ctx, w, h, isSat) {
             ctx.fillStyle = isSat ? '#0d1a19' : '#091121';
             ctx.fillRect(0, 0, w, h);
 
-            /* City blocks / terrain patches */
             ctx.fillStyle = isSat ? 'rgba(34, 72, 54, 0.34)' : 'rgba(20, 34, 60, 0.55)';
             [
                 [0.06, 0.12, 0.24, 0.2], [0.42, 0.12, 0.22, 0.18], [0.74, 0.12, 0.2, 0.22],
                 [0.08, 0.48, 0.24, 0.2], [0.44, 0.48, 0.2, 0.22], [0.75, 0.48, 0.18, 0.28]
             ].forEach(([rx, ry, rw, rh]) => ctx.fillRect(rx * w, ry * h, rw * w, rh * h));
 
-            /* Road network */
             ctx.strokeStyle = isSat ? 'rgba(226, 232, 240, 0.32)' : 'rgba(148, 163, 184, 0.28)';
-            ctx.lineWidth = 4;
+            ctx.lineWidth = 3.5;
             ctx.beginPath();
             ctx.moveTo(0, 0.39 * h); ctx.lineTo(w, 0.38 * h);
             ctx.moveTo(0, 0.74 * h); ctx.lineTo(w, 0.73 * h);
             ctx.moveTo(0.39 * w, 0); ctx.lineTo(0.37 * w, h);
             ctx.moveTo(0.70 * w, 0); ctx.lineTo(0.71 * w, h);
             ctx.stroke();
+        }
 
-            /* Standby station markers */
+        function drawRequesterBeacon(ctx, w, h, now, pos, isAlert) {
+            /* Live GPS movement breadcrumb trail */
+            if (isAlert && gpsTrail.length > 1) {
+                ctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                gpsTrail.forEach((pt, i) => {
+                    if (i === 0) ctx.moveTo(pt.x * w, pt.y * h);
+                    else ctx.lineTo(pt.x * w, pt.y * h);
+                });
+                ctx.lineTo(pos.x * w, pos.y * h);
+                ctx.stroke();
+            }
+
+            const ix = pos.x * w;
+            const iy = pos.y * h;
+            if (isAlert) {
+                const rad = 7 + ((now / 36) % 17);
+                ctx.strokeStyle = 'rgba(239, 68, 68, ' + Math.max(0, 0.9 - rad / 25) + ')';
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(ix, iy, rad, 0, Math.PI * 2); ctx.stroke();
+            }
+            ctx.fillStyle = isAlert ? '#ef4444' : '#38bdf8';
+            ctx.beginPath(); ctx.arc(ix, iy, 5.2, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 8.5px monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(isAlert ? 'REQUESTER (LIVE)' : 'CITIZEN', ix, iy - 10);
+        }
+
+        function drawTier2LocationMap(ctx, w, h, now, reqPos) {
+            ctx.clearRect(0, 0, w, h);
+            drawBaseStreets(ctx, w, h, false);
+
+            /* Guardhouse geofence ring */
+            const gx = guardhousePin.x * w;
+            const gy = guardhousePin.y * h;
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.28)';
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.06)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(gx, gy, Math.min(w, h) * 0.36, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+
+            /* Guardhouse pin */
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath(); ctx.arc(gx, gy, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4; ctx.stroke();
+            ctx.fillStyle = '#fde68a';
+            ctx.font = '700 8.5px monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('GUARDHOUSE', gx, gy + 14);
+
+            if (stage !== 'IDLE') {
+                /* Direct bearing line from Guardhouse to moving requester pin */
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+                ctx.lineWidth = 1.5;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(gx, gy);
+                ctx.lineTo(reqPos.x * w, reqPos.y * h);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                drawRequesterBeacon(ctx, w, h, now, reqPos, true);
+            }
+        }
+
+        function drawTacticalMap(ctx, w, h, now, reqPos, isSat, showRequester, showResponders) {
+            ctx.clearRect(0, 0, w, h);
+            drawBaseStreets(ctx, w, h, isSat);
+
+            const routePnp = [
+                { x: 0.18, y: 0.76 },
+                { x: 0.39, y: 0.74 },
+                { x: 0.37, y: 0.395 },
+                reqPos
+            ];
+            const routeEms = [
+                { x: 0.72, y: 0.85 },
+                { x: 0.70, y: 0.382 },
+                reqPos
+            ];
+
             function drawUnitDot(x, y, color, label, strobe) {
                 if (strobe) {
                     const pulse = (Math.floor(now / 180) % 2 === 0);
                     ctx.fillStyle = pulse ? 'rgba(239, 68, 68, 0.34)' : 'rgba(56, 189, 248, 0.34)';
-                    ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fill();
                 }
                 ctx.fillStyle = color;
-                ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.fill();
-                ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+                ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4; ctx.stroke();
                 ctx.fillStyle = '#f8fafc';
-                ctx.font = '700 9px monospace';
+                ctx.font = '700 8.5px monospace';
                 ctx.textAlign = 'center';
-                ctx.fillText(label, x, y - 10);
+                ctx.fillText(label, x, y - 9);
             }
 
-            /* Incident pin */
-            const ix = incidentPin.x * w;
-            const iy = incidentPin.y * h;
-            if (stage !== 'IDLE') {
-                const rad = 8 + ((now / 38) % 18);
-                ctx.strokeStyle = 'rgba(239, 68, 68, ' + Math.max(0, 0.85 - rad / 28) + ')';
-                ctx.lineWidth = 2;
-                ctx.beginPath(); ctx.arc(ix, iy, rad, 0, Math.PI * 2); ctx.stroke();
+            if (showResponders) {
+                function strokePath(pts, col) {
+                    ctx.strokeStyle = col; ctx.lineWidth = 2.2;
+                    ctx.setLineDash([5, 4]);
+                    ctx.beginPath();
+                    pts.forEach((pt, idx) => {
+                        if (idx === 0) ctx.moveTo(pt.x * w, pt.y * h);
+                        else ctx.lineTo(pt.x * w, pt.y * h);
+                    });
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+                strokePath(routePnp, 'rgba(56, 189, 248, 0.85)');
+                strokePath(routeEms, 'rgba(251, 191, 36, 0.85)');
             }
-            ctx.fillStyle = stage === 'IDLE' ? '#38bdf8' : '#ef4444';
-            ctx.beginPath(); ctx.arc(ix, iy, 5.5, 0, Math.PI * 2); ctx.fill();
-            ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
 
-            if (!showUnits) {
+            if (showRequester) {
+                drawRequesterBeacon(ctx, w, h, now, reqPos, stage !== 'IDLE');
+            }
+
+            if (!showResponders) {
                 drawUnitDot(routePnp[0].x * w, routePnp[0].y * h, '#38bdf8', 'PNP-01', false);
                 drawUnitDot(routeEms[0].x * w, routeEms[0].y * h, '#f59e0b', 'EMS-02', false);
                 return;
             }
-
-            /* Synced responding routes */
-            function strokePath(pts, col) {
-                ctx.strokeStyle = col; ctx.lineWidth = 2.5;
-                ctx.setLineDash([5, 4]);
-                ctx.beginPath();
-                pts.forEach((pt, idx) => {
-                    if (idx === 0) ctx.moveTo(pt.x * w, pt.y * h);
-                    else ctx.lineTo(pt.x * w, pt.y * h);
-                });
-                ctx.stroke();
-                ctx.setLineDash([]);
-            }
-            strokePath(routePnp, 'rgba(56, 189, 248, 0.85)');
-            strokePath(routeEms, 'rgba(251, 191, 36, 0.85)');
 
             const elapsed = Math.max(0, (now - dispatchStartMs) / 1000);
             const progPnp = Math.min(1, elapsed / 11);
@@ -3892,10 +4063,10 @@
                 const rem = Math.max(0, Math.ceil(13 - elapsed));
                 if (rem <= 0) {
                     stage = 'ARRIVED';
-                    setLog('PNP-01 and EMS-02 arrived on scene — synchronized across Tier 1 & Tier 3.');
+                    setLog('PNP-01 and EMS-02 arrived on requester live pin — synced across Tiers 1, 2 & 3.');
                     updateUI();
                 } else {
-                    const etaTxt = 'PNP-01 & EMS-02 ETA ' + rem + 's';
+                    const etaTxt = 'TRACKING PIN \u2022 ETA ' + rem + 's';
                     t1Eta.textContent = etaTxt;
                     t3Eta.textContent = etaTxt;
                 }
@@ -3909,10 +4080,38 @@
 
         function tick(now) {
             if (inView) {
-                const showResponders = (stage === 'ESCALATED' || stage === 'ARRIVED');
-                drawWebRtcFeed(t2Ctx, t2AvCanvas.width, t2AvCanvas.height, now);
-                drawTacticalMap(t1Ctx, t1MapCanvas.width, t1MapCanvas.height, now, false, showResponders);
-                drawTacticalMap(t3Ctx, t3MapCanvas.width, t3MapCanvas.height, now, mapMode === 'satellite', showResponders);
+                const reqPos = getRequesterPos(now);
+                const isActive = stage !== 'IDLE';
+                const isEscalated = stage === 'ESCALATED' || stage === 'ARRIVED';
+
+                if (isActive && stage !== 'ARRIVED' && now - lastTrailMs > 420) {
+                    lastTrailMs = now;
+                    gpsTrail.push({ ...reqPos });
+                    if (gpsTrail.length > 16) gpsTrail.shift();
+                }
+
+                /* Throttle DOM coordinate badge updates to ~4Hz for smooth rendering */
+                if (isActive && now - lastUiCoordMs > 260) {
+                    lastUiCoordMs = now;
+                    const coordStr = formatCoords(reqPos);
+                    t1Coords.textContent = coordStr;
+                    t2Coords.textContent = 'LIVE: ' + coordStr;
+                    t2Dist.textContent = metersToGuardhouse(reqPos) + 'm AWAY';
+                    if (isEscalated) {
+                        t3Coords.textContent = 'PIN: ' + coordStr;
+                    }
+                }
+
+                drawWebRtcFeed(t2AvCtx, t2AvCanvas.width, t2AvCanvas.height, now, isActive, 'WEBRTC STANDBY — TRIGGER SOS');
+                drawTier2LocationMap(t2MapCtx, t2MapCanvas.width, t2MapCanvas.height, now, reqPos);
+
+                drawWebRtcFeed(
+                    t3AvCtx, t3AvCanvas.width, t3AvCanvas.height, now, isEscalated,
+                    stage === 'TRIAGE' ? 'ZERO BLEED — TIER 2 TRIAGE IN PROGRESS' : 'STATION LIVESTREAM STANDBY'
+                );
+
+                drawTacticalMap(t1Ctx, t1MapCanvas.width, t1MapCanvas.height, now, reqPos, false, true, isEscalated);
+                drawTacticalMap(t3MapCtx, t3MapCanvas.width, t3MapCanvas.height, now, reqPos, mapMode === 'satellite', isEscalated, isEscalated);
             }
             requestAnimationFrame(tick);
         }
